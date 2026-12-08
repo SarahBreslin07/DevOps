@@ -1,10 +1,12 @@
-import tkinter as tk
+"""Graphical interface for the To-Do List application."""
 
+import tkinter as tk
 from task_manager import add_task
 
 tasks = []
 
 def add_task_to_gui():
+    """Add a task and update the graphical interface."""
     description = task_entry.get()
 
     add_task(tasks, description)
