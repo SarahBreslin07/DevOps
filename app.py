@@ -1,7 +1,7 @@
 """Graphical interface for the To-Do List application."""
 
 import tkinter as tk
-from task_manager import add_task
+from task_manager import add_task, delete_task
 
 tasks = []
 
@@ -14,6 +14,15 @@ def add_task_to_gui():
     task_list.insert(tk.END, description)
 
     task_entry.delete(0, tk.END)
+
+def delete_task_from_gui():
+    """Delete the selected task from the graphical interface."""
+    selected = task_list.curselection()
+
+    if selected:
+        index = selected[0]
+        delete_task(tasks, index)
+        task_list.delete(index)
 
 # app window
 window = tk.Tk()
@@ -35,6 +44,13 @@ add_button.pack(pady=10)
 
 task_list = tk.Listbox(window, width=40, height=10)
 task_list.pack(pady=10)
+
+delete_button = tk.Button(
+    window,
+    text="Delete Task",
+    command=delete_task_from_gui
+)
+delete_button.pack(pady=5)
 
 # Keeps the application running
 window.mainloop()
