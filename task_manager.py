@@ -9,3 +9,9 @@ def add_task(tasks, description):
 
     tasks.append(task)
     return task
+
+def delete_task(tasks, index):
+    """Remove a task from the task list."""
+    if 0 <= index < len(tasks):
+        return tasks.pop(index)
+    return None
