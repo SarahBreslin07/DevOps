@@ -1,7 +1,12 @@
 """Functions for managing tasks in the To-Do List application."""
 
 def add_task(tasks, description):
-    """Add a new task to the task list."""
+    """Add a new task after validating its description."""
+    description = description.strip()
+
+    if not description:
+        return None
+    
     task = {
         "description": description,
         "completed": False

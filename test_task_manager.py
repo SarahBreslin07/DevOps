@@ -59,3 +59,20 @@ def test_complete_invalid_index():
 def test_complete_empty_list():
     tasks = []
     assert complete_task(tasks, 0) is None
+
+def test_add_empty_task():
+    tasks = []
+    assert add_task(tasks, "") is None
+    assert len(tasks) == 0
+
+
+def test_add_whitespace_task():
+    tasks = []
+    assert add_task(tasks, "   ") is None
+    assert len(tasks) == 0
+
+
+def test_strip_task_description():
+    tasks = []
+    add_task(tasks, "  Study DevOps  ")
+    assert tasks[0]["description"] == "Study DevOps"
