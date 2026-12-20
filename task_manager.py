@@ -15,3 +15,10 @@ def delete_task(tasks, index):
     if 0 <= index < len(tasks):
         return tasks.pop(index)
     return None
+
+def complete_task(tasks, index):
+    """Mark the selected task as completed."""
+    if 0 <= index < len(tasks):
+        tasks[index]["completed"] = True
+        return tasks[index]
+    return None
