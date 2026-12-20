@@ -42,15 +42,24 @@ def complete_task_from_gui():
 # app window
 window = tk.Tk()
 window.title("My To-Do List")
-window.geometry("400x400")
+window.geometry("400x480")
 
 
 heading = tk.Label(window, text="My To-Do List", font=("Arial", 20))
 heading.pack(pady=15)
 
+instructions = tk.Label(
+    window,
+    text="Add a task or select one to complete or delete."
+)
+instructions.pack(pady=5)
+
 # Text input field
 task_entry = tk.Entry(window, width=35)
 task_entry.pack(pady=10)
+task_entry.focus_set()
+task_entry.bind("<Return>", lambda event: add_task_to_gui())
+
 
 # Add Task button
 add_button = tk.Button(window, text="Add Task",
