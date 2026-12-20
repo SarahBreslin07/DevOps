@@ -1,18 +1,24 @@
 """Graphical interface for the To-Do List application."""
 
 import tkinter as tk
+from tkinter import messagebox
 from task_manager import add_task, delete_task, complete_task
 
 tasks = []
 
 def add_task_to_gui():
-    """Add a task and update the graphical interface."""
+    """Validate a task and update the graphical interface."""
     description = task_entry.get()
+    task = add_task(tasks, description)
 
-    add_task(tasks, description)
+    if task is None:
+        messagebox.showwarning(
+            "Invalid Task",
+            "Please enter a task description."
+        )
+        return
 
-    task_list.insert(tk.END, description)
-
+    task_list.insert(tk.END, task["description"])
     task_entry.delete(0, tk.END)
 
 def delete_task_from_gui():
