@@ -1,0 +1,25 @@
+name: Automated Documentation
+
+on: [push, pull_request]
+
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Generate documentation
+        run: python -m pydoc -w task_manager
+
+      - name: Upload documentation
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-documentation
+          path: task_manager.html
