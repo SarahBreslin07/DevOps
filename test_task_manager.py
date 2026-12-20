@@ -1,4 +1,4 @@
-from task_manager import add_task
+from task_manager import add_task, delete_task
 
 
 def test_add_task():
@@ -22,3 +22,22 @@ def test_add_multiple_tasks():
     add_task(tasks, "Write report")
 
     assert len(tasks) == 2
+
+def test_delete_task():
+    tasks = []
+    add_task(tasks, "Study DevOps")
+    deleted_task = delete_task(tasks, 0)
+    assert deleted_task["description"] == "Study DevOps"
+    assert len(tasks) == 0
+
+
+def test_delete_invalid_index():
+    tasks = []
+    add_task(tasks, "Study DevOps")
+    assert delete_task(tasks, 5) is None
+    assert len(tasks) == 1
+
+
+def test_delete_from_empty_list():
+    tasks = []
+    assert delete_task(tasks, 0) is None
